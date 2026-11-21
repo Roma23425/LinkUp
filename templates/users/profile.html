@@ -1,6 +1,4 @@
-
 {% extends "base.html" %}
-
 {% load static %}
 
 {% block title %}
@@ -18,35 +16,36 @@
     <div class="profile-card">
 
         <!-- Обкладинка профілю -->
-        <div class="profile-cover"
-             {% if profile_user.cover %}
-             style="background-image: url('{{ profile_user.cover.url }}');"
-             {% endif %}>
+        <div class="profile-cover" {% if profile_user.cover %}
+            style="background-image: url('{{ profile_user.cover.url }}');" {% endif %}>
         </div>
 
-        <!-- Інформація профілю -->
+        <!-- Основна інформація -->
         <div class="profile-content">
 
             <div class="profile-top">
 
+                <!-- Аватар -->
                 <div class="profile-avatar">
                     {% if profile_user.avatar %}
-                        <img src="{{ profile_user.avatar.url }}"
-                             alt="Avatar">
+                    <img src="{{ profile_user.avatar.url }}" alt="Avatar">
                     {% else %}
-                        <div class="avatar-placeholder">
-                            {{ profile_user.username|slice:":1"|upper }}
-                        </div>
+                    <div class="avatar-placeholder">
+                        {{ profile_user.username|slice:":1"|upper }}
+                    </div>
                     {% endif %}
                 </div>
 
-                <a href="{% url 'edit_profile' %}"
-                   class="edit-profile-btn">
+                <!-- Редагування тільки власником -->
+                {% if user.is_authenticated and user.pk == profile_user.pk %}
+                <a href="{% url 'edit_profile' %}" class="edit-profile-btn">
                     ✎ Редагувати профіль
                 </a>
+                {% endif %}
 
             </div>
 
+            <!-- Ім'я та опис -->
             <div class="profile-info">
 
                 <h1>{{ profile_user.username }}</h1>
@@ -57,28 +56,38 @@
                 </p>
 
                 {% if profile_user.bio %}
-                    <p class="profile-bio">
-                        {{ profile_user.bio }}
-                    </p>
+                <p class="profile-bio">
+                    {{ profile_user.bio }}
+                </p>
                 {% else %}
-                    <p class="profile-bio muted">
-                        Користувач ще не додав опис профілю.
-                    </p>
+                <p class="profile-bio muted">
+                    Користувач ще не додав опис профілю.
+                </p>
                 {% endif %}
 
             </div>
 
             <div class="profile-divider"></div>
 
+            <!-- Публікації -->
             <div class="profile-posts" id="posts">
+
                 <div class="empty-profile">
+
                     <div class="empty-icon">✦</div>
+
                     <h3>Поки що немає публікацій</h3>
-                    <p>Тут з'являтимуться твої публікації.</p>
+
+                    <p>
+                        Тут з'являтимуться публікації користувача.
+                    </p>
+
                 </div>
+
             </div>
 
         </div>
+
     </div>
 
 </div>

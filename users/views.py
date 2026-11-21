@@ -1,8 +1,9 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 
 from .forms import RegisterForm, ProfileForm
+from .models import User
 
 
 def register(request):
@@ -36,6 +37,20 @@ def profile(request):
         request,
         "users/profile.html",
         {"profile_user": request.user}
+    )
+
+
+def public_profile(request, username):
+
+    profile_user = get_object_or_404(
+        User,
+        username=username
+    )
+
+    return render(
+        request,
+        "users/profile.html",
+        {"profile_user": profile_user}
     )
 
 

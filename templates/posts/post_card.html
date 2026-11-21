@@ -1,117 +1,155 @@
 <article class="lu-post">
 
     {% if post.shared_from %}
-        <div class="lu-shared-label">↗ Поширена публікація</div>
+    <div class="lu-shared-label">↗ Поширена публікація</div>
     {% endif %}
 
     <header class="lu-post-header">
-        <div class="lu-avatar">
-            {{ post.author.username|first|upper|default:"L" }}
-        </div>
 
+        <!-- Аватар автора -->
+        <a class="lu-avatar-link" href="{% url 'user_profile' username=post.author.username %}">
+
+            <div class="lu-avatar">
+                {% if post.author.avatar %}
+                <img src="{{ post.author.avatar.url }}" alt="Аватар">
+                {% else %}
+                {{ post.author.username|first|upper|default:"L" }}
+                {% endif %}
+            </div>
+
+        </a>
+
+        <!-- Нік та дата -->
         <div class="lu-author-info">
-            <strong>{{ post.author.username }}</strong>
-            <span>{{ post.created_at|date:"d.m.Y, H:i" }}</span>
-        </div>
 
-        {% if user.is_authenticated %}
-            {% if user == post.author or user.is_staff %}
-                <form action="{% url 'post_delete' post.pk %}"
-                        method="post"
-                        class="lu-delete-form"
-                        onsubmit="return confirm('Видалити публікацію?')">
-                    {% csrf_token %}
-                    <button class="lu-more" type="submit"
-                            title="Видалити">⋯</button>
-                </form>
-            {% endif %}
-        {% endif %}
-    </header>
-
-    {% if post.shared_from %}
-        <div class="lu-shared-content">
-            <strong>{{ post.shared_from.author.username }}</strong>
-            <div>{{ post.shared_from.text|linebreaks }}</div>
-
-            {% if post.shared_from.image %}
-                <img src="{{ post.shared_from.image.url }}"
-                        alt="Фото поширеної публікації">
-            {% endif %}
-
-            {% if post.shared_from.link %}
-                <a href="{{ post.shared_from.link }}"
-                    target="_blank" rel="noopener noreferrer">
-                    {{ post.shared_from.link }}
-                </a>
-            {% endif %}
-        </div>
-    {% else %}
-        {% if post.text %}
-            <div class="lu-post-text">
-                {{ post.text|linebreaks }}
-            </div>
-        {% endif %}
-
-        {% if post.image %}
-            <div class="lu-media">
-                <img src="{{ post.image.url }}"
-                        alt="Фото публікації">
-            </div>
-        {% endif %}
-
-        {% if post.video %}
-            <div class="lu-media">
-                <video controls preload="metadata">
-                    <source src="{{ post.video.url }}">
-                    Твій браузер не підтримує відео.
-                </video>
-            </div>
-        {% endif %}
-
-        {% if post.link %}
-            <a class="lu-post-link"
-                href="{{ post.link }}"
-                target="_blank"
-                rel="noopener noreferrer">
-                🔗 {{ post.link }}
+            <a class="lu-author-link" href="{% url 'user_profile' username=post.author.username %}">
+                <strong>{{ post.author.username }}</strong>
             </a>
-        {% endif %}
-    {% endif %}
 
-    <div class="lu-statistics">
-    <span>💙 <span class="likes-count">{{ post.likes.count }}</span> вподобань</span>
-    <a href="{% url 'post_detail' post.pk %}">
-        💬 {{ post.comments.count }} коментарів
-    </a>
-</div>
-    <div class="lu-actions">
+            <span>{{ post.created_at|date:"d.m.Y, H:i" }}</span>
+
+        </div>
+
+        <!-- Видалення -->
         {% if user.is_authenticated %}
-            <button
-                class="lu-action like-btn"
-                type="button"
-                data-url="{% url 'post_like' post.pk %}"
-            >
-                ♡ Подобається
+        {% if user == post.author or user.is_staff %}
+        <form action="{% url 'post_delete' post.pk %}" method="post" class="lu-delete-form"
+            onsubmit="return confirm('Видалити публікацію?')">
+
+            {% csrf_token %}
+
+            <button class="lu-more" type="submit" title="Видалити">
+                ⋯
             </button>
 
-            <a class="lu-action"
-                href="{% url 'post_detail' post.pk %}">
-                💬 Коментувати
-            </a>
-
-            <form action="{% url 'post_share' post.pk %}"
-                    method="post">
-                {% csrf_token %}
-                <button class="lu-action" type="submit">
-                    ↗ Поширити
-                </button>
-            </form>
-        {% else %}
-            <a class="lu-action"
-                href="{% url 'post_detail' post.pk %}">
-                Переглянути пост
-            </a>
+        </form>
         {% endif %}
+        {% endif %}
+
+    </header>
+
+    <!-- Поширена публікація -->
+    {% if post.shared_from %}
+
+    <div class="lu-shared-content">
+
+        <a href="{% url 'user_profile' username=post.shared_from.author.username %}">
+            <strong>{{ post.shared_from.author.username }}</strong>
+        </a>
+
+        <div>{{ post.shared_from.text|linebreaks }}</div>
+
+        {% if post.shared_from.image %}
+        <img src="{{ post.shared_from.image.url }}" alt="Фото поширеної публікації">
+        {% endif %}
+
+        {% if post.shared_from.link %}
+        <a href="{{ post.shared_from.link }}" target="_blank" rel="noopener noreferrer">
+            {{ post.shared_from.link }}
+        </a>
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <!-- Текст -->
+    {% if post.text %}
+    <div class="lu-post-text">
+        {{ post.text|linebreaks }}
+    </div>
+    {% endif %}
+
+    <!-- Фото -->
+    {% if post.image %}
+    <div class="lu-media">
+        <img src="{{ post.image.url }}" alt="Фото публікації">
+    </div>
+    {% endif %}
+
+    <!-- Відео -->
+    {% if post.video %}
+    <div class="lu-media">
+        <video controls preload="metadata">
+            <source src="{{ post.video.url }}">
+            Твій браузер не підтримує відео.
+        </video>
+    </div>
+    {% endif %}
+
+    <!-- Посилання -->
+    {% if post.link %}
+    <a class="lu-post-link" href="{{ post.link }}" target="_blank" rel="noopener noreferrer">
+        🔗 {{ post.link }}
+    </a>
+    {% endif %}
+
+    {% endif %}
+
+    <!-- Статистика -->
+    <div class="lu-statistics">
+
+        <span>
+            💙 <span class="likes-count">{{ post.likes.count }}</span> вподобань
+        </span>
+
+        <a href="{% url 'post_detail' post.pk %}">
+            💬 {{ post.comments.count }} коментарів
+        </a>
+
+    </div>
+
+    <!-- Кнопки -->
+    <div class="lu-actions">
+
+        {% if user.is_authenticated %}
+
+        <button class="lu-action like-btn" type="button" data-url="{% url 'post_like' post.pk %}">
+            ♡ Подобається
+        </button>
+
+        <a class="lu-action" href="{% url 'post_detail' post.pk %}">
+            💬 Коментувати
+        </a>
+
+        <form action="{% url 'post_share' post.pk %}" method="post">
+
+            {% csrf_token %}
+
+            <button class="lu-action" type="submit">
+                ↗ Поширити
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <a class="lu-action" href="{% url 'post_detail' post.pk %}">
+            Переглянути пост
+        </a>
+
+        {% endif %}
+
     </div>
 
 </article>

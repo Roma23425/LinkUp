@@ -5,12 +5,7 @@ from . import views
 
 
 urlpatterns = [
-
-    path(
-        "register/",
-        views.register,
-        name="register"
-    ),
+    path("register/", views.register, name="register"),
 
     path(
         "login/",
@@ -26,15 +21,24 @@ urlpatterns = [
         name="logout"
     ),
 
+    # Власний профіль
     path(
         "profile/",
         views.profile,
         name="profile"
     ),
 
+    # Редагування профілю
     path(
         "profile/edit/",
         views.edit_profile,
         name="edit_profile"
+    ),
+
+    # Публічний профіль іншого користувача
+    path(
+        "profile/<str:username>/",
+        views.public_profile,
+        name="user_profile"
     ),
 ]
