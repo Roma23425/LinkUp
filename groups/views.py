@@ -419,3 +419,46 @@ def group_message_send(request, group_id):
         "group_detail",
         group_id=group.id
     )
+
+
+@login_required
+@require_POST
+def group_member_remove(request, group_id, user_id):
+
+    group = get_object_or_404(Group, id=group_id)
+
+    is_admin = GroupMembership.objects.filter(
+        group=group,
+        user=request.user,
+        status="member",
+        role="admin"
+    ).exists()
+
+    if not is_admin:
+        messages.error(request, "Недостатньо прав.")
+        return redirect("group_detail", group_id=group.id)
+
+    membership = get_object_or_404(
+        GroupMembership,
+        group=group,
+        user_id=user_id,
+        status="member"
+    )
+
+    if membership.user_id == group.creator_id:
+        messages.error(request, "Не можна виключити творця групи.")
+        return redirect("group_detail", group_id=group.id)
+
+    if membership.role == "admin":
+        messages.error(request, "Не можна виключити адміністратора.")
+        return redirect("group_detail", group_id=group.id)
+
+    username = membership.user.username
+    membership.delete()
+
+    messages.success(
+        request,
+        f"Користувача {username} виключено з групи."
+    )
+
+    return redirect("group_detail", group_id=group.id)

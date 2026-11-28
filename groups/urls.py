@@ -54,4 +54,11 @@ urlpatterns = [
         name="group_request_action"
     ),
 
+
+    path(
+        "<int:group_id>/remove/<int:user_id>/",
+        views.group_member_remove,
+        name="group_member_remove"
+    ),
+
 ]

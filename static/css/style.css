@@ -3271,3 +3271,52 @@ css .post-card {
     }
 
 }
+
+
+/* Переход в профиль участника */
+
+.group-member-avatar {
+    display: flex;
+    flex-shrink: 0;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.group-member-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.group-member-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.group-member-info a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.group-member-info a:hover,
+.group-post-author a:hover,
+.group-chat-message a:hover {
+    color: #5145ff;
+}
+
+/* Кнопка исключения */
+
+.group-kick-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: #ffe5e5;
+    color: #d62828;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.group-kick-btn:hover {
+    background: #ffd0d0;
+}
