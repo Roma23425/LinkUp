@@ -1,0 +1,192 @@
+
+{% extends "base_content.html" %}
+{% load static %}
+
+{% block title %}Групи — LinkUp{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'groups/css/groups.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="groups-page">
+
+    <!-- Заголовок -->
+    <div class="groups-heading">
+
+        <div>
+            <h1>Групи LinkUp</h1>
+            <p>Знаходь людей зі спільними інтересами</p>
+        </div>
+
+        <a href="{% url 'group_create' %}" class="groups-create-btn">
+            + Створити групу
+        </a>
+
+    </div>
+
+    <!-- Список груп -->
+    <div class="groups-grid">
+
+        {% for group in groups %}
+
+            <article class="group-card">
+
+                <!-- Обкладинка -->
+                <a href="{% url 'group_detail' group.id %}"
+                   class="group-cover">
+
+                    {% if group.cover %}
+
+                        <img src="{{ group.cover.url }}" alt="Обкладинка групи">
+
+                    {% else %}
+
+                        <div class="group-cover-placeholder">
+                            LinkUp
+                        </div>
+
+                    {% endif %}
+
+                </a>
+
+                <div class="group-card-content">
+
+                    <!-- Аватар та тип групи -->
+                    <div class="group-card-top">
+
+                        <div class="group-card-avatar">
+
+                            {% if group.avatar %}
+
+                                <img src="{{ group.avatar.url }}" alt="">
+
+                            {% else %}
+
+                                {{ group.name|first|upper }}
+
+                            {% endif %}
+
+                        </div>
+
+                        <span class="group-privacy">
+
+                            {% if group.privacy == "private" %}
+                                🔒 Приватна
+                            {% else %}
+                                🌐 Публічна
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                    <!-- Назва -->
+                    <a href="{% url 'group_detail' group.id %}"
+                       class="group-name">
+
+                        {{ group.name }}
+
+                    </a>
+
+                    <!-- Опис -->
+                    <p class="group-description">
+
+                        {{ group.description|default:"Група LinkUp"|truncatechars:100 }}
+
+                    </p>
+
+                    <!-- Інформація та кнопки -->
+                    <div class="group-card-footer">
+
+                        <span>
+                            👥 {{ group.total_members }} учасників
+                        </span>
+
+                        {% if group.user_membership %}
+
+                            {% if group.user_membership.status == "member" %}
+
+                                <a href="{% url 'group_detail' group.id %}"
+                                   class="group-open-btn">
+
+                                    Відкрити
+
+                                </a>
+
+                            {% elif group.user_membership.status == "pending" %}
+
+                                <span class="group-pending">
+
+                                    ⏳ Очікує підтвердження
+
+                                </span>
+
+                            {% endif %}
+
+                        {% elif group.privacy == "public" %}
+
+                            <form method="POST"
+                                  action="{% url 'group_join' group.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="group-join-btn">
+
+                                    Приєднатися
+
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <form method="POST"
+                                  action="{% url 'group_join' group.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="group-join-btn">
+
+                                    Надіслати запит
+
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <!-- Якщо груп немає -->
+            <div class="groups-empty">
+
+                <h2>Поки що немає груп</h2>
+
+                <p>
+                    Створи першу спільноту LinkUp та запроси друзів!
+                </p>
+
+                <a href="{% url 'group_create' %}"
+                   class="groups-create-btn">
+
+                    + Створити групу
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

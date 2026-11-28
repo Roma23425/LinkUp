@@ -1,0 +1,387 @@
+
+{% extends "base_content.html" %}
+{% load static %}
+
+{% block title %}{{ group.name }} — LinkUp{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'groups/css/groups.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="group-detail-page">
+
+    <!-- Обкладинка -->
+    <div class="group-detail-cover">
+
+        {% if group.cover %}
+            <img src="{{ group.cover.url }}" alt="">
+        {% else %}
+            <div class="group-cover-placeholder">
+                LinkUp Groups
+            </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Інформація -->
+    <div class="group-detail-header">
+
+        <div class="group-detail-avatar">
+
+            {% if group.avatar %}
+                <img src="{{ group.avatar.url }}" alt="">
+            {% else %}
+                {{ group.name|first|upper }}
+            {% endif %}
+
+        </div>
+
+        <div class="group-detail-info">
+
+            <h1>{{ group.name }}</h1>
+
+            <p>
+                {{ group.member_count }} учасників ·
+                {% if group.privacy == "public" %}
+                    🌐 Публічна група
+                {% else %}
+                    🔒 Приватна група
+                {% endif %}
+            </p>
+
+        </div>
+
+        <div class="group-detail-actions">
+
+            {% if is_member %}
+
+                <form method="POST"
+                      action="{% url 'group_leave' group.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="group-leave-btn">
+                        Покинути групу
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <form method="POST"
+                      action="{% url 'group_join' group.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="group-join-btn">
+
+                        {% if membership and membership.status == "pending" %}
+                            Заявка на розгляді
+                        {% elif group.privacy == "private" %}
+                            Надіслати запит
+                        {% else %}
+                            Приєднатися
+                        {% endif %}
+
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Опис -->
+    <div class="group-about">
+
+        <h3>Про групу</h3>
+
+        <p>
+            {{ group.description|default:"Опис групи ще не додано." }}
+        </p>
+
+        <p class="group-creator">
+            Створив: {{ group.creator.username }}
+        </p>
+
+    </div>
+
+    {% if is_member %}
+
+        <div class="group-content-grid">
+
+            <!-- Публікації -->
+            <section class="group-feed">
+
+                <h2>Публікації групи</h2>
+
+                <!-- Створення публікації -->
+                <form method="POST"
+                      action="{% url 'group_post_create' group.id %}"
+                      enctype="multipart/form-data"
+                      class="group-post-form">
+
+                    {% csrf_token %}
+
+                    <textarea
+                        name="text"
+                        placeholder="Поділися чимось із групою..."
+                        rows="3"
+                    ></textarea>
+
+                    <div class="group-post-form-bottom">
+
+                        <label class="group-file-label">
+                            📷 Фото
+                            <input type="file"
+                                   name="image"
+                                   accept="image/*">
+                        </label>
+
+                        <button type="submit" class="groups-submit-btn">
+                            Опублікувати
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <!-- Список публікацій -->
+                {% for post in posts %}
+
+                    <article class="group-post">
+
+                        <div class="group-post-author">
+
+                            <div class="group-member-avatar">
+
+                                {% if post.author.avatar %}
+                                    <img src="{{ post.author.avatar.url }}" alt="">
+                                {% else %}
+                                    {{ post.author.username|first|upper }}
+                                {% endif %}
+
+                            </div>
+
+                            <div>
+                                <strong>{{ post.author.username }}</strong>
+
+                                <span>
+                                    {{ post.created_at|date:"d.m.Y H:i" }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                        {% if post.text %}
+                            <p class="group-post-text">
+                                {{ post.text|linebreaksbr }}
+                            </p>
+                        {% endif %}
+
+                        {% if post.image %}
+                            <div class="group-post-image">
+                                <img src="{{ post.image.url }}" alt="">
+                            </div>
+                        {% endif %}
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="groups-empty">
+                        <h3>Поки немає публікацій</h3>
+                        <p>Будь першим, хто щось опублікує!</p>
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+            <!-- Учасники та чат -->
+            <aside class="group-sidebar">
+
+                <!-- Адміністратор -->
+                {% if is_admin %}
+
+                    <div class="group-widget">
+
+                        <h3>Заявки на вступ</h3>
+
+                        {% for membership in pending_requests %}
+
+                            <div class="group-request">
+
+                                <strong>
+                                    {{ membership.user.username }}
+                                </strong>
+
+                                <div class="group-request-actions">
+
+                                    <form method="POST"
+                                          action="{% url 'group_request_action' group.id membership.user.id %}">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="approve">
+
+                                        <button type="submit"
+                                                class="group-approve-btn">
+                                            ✓
+                                        </button>
+
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{% url 'group_request_action' group.id membership.user.id %}">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="reject">
+
+                                        <button type="submit"
+                                                class="group-reject-btn">
+                                            ✕
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        {% empty %}
+
+                            <p>Нових заявок немає.</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+                <!-- Учасники -->
+                <div class="group-widget">
+
+                    <h3>Учасники</h3>
+
+                    {% for membership in members %}
+
+                        <div class="group-member">
+
+                            <div class="group-member-avatar">
+
+                                {% if membership.user.avatar %}
+                                    <img src="{{ membership.user.avatar.url }}" alt="">
+                                {% else %}
+                                    {{ membership.user.username|first|upper }}
+                                {% endif %}
+
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ membership.user.username }}
+                                </strong>
+
+                                {% if membership.role == "admin" %}
+                                    <span>Адміністратор</span>
+                                {% else %}
+                                    <span>Учасник</span>
+                                {% endif %}
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Груповий чат -->
+                <div class="group-widget group-chat">
+
+                    <h3>Чат групи</h3>
+
+                    <div class="group-chat-messages" id="group-chat-messages">
+
+                        {% for message in chat_messages %}
+
+                            <div class="group-chat-message
+                                {% if message.sender == request.user %}own{% endif %}">
+
+                                <strong>
+                                    {{ message.sender.username }}
+                                </strong>
+
+                                <p>{{ message.content }}</p>
+
+                                <span>
+                                    {{ message.created_at|date:"H:i" }}
+                                </span>
+
+                            </div>
+
+                        {% empty %}
+
+                            <p class="group-chat-empty">
+                                Повідомлень поки немає.
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <form method="POST"
+                          action="{% url 'group_message_send' group.id %}"
+                          class="group-chat-form">
+
+                        {% csrf_token %}
+
+                        <input
+                            type="text"
+                            name="content"
+                            placeholder="Написати повідомлення..."
+                            maxlength="3000"
+                            required
+                        >
+
+                        <button type="submit">
+                            ➤
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    {% else %}
+
+        <div class="group-private-message">
+
+            <h3>Ти ще не учасник цієї групи</h3>
+
+            <p>
+                Щоб переглядати публікації та спілкуватися
+                в груповому чаті, потрібно приєднатися.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -46,6 +46,8 @@ urlpatterns = [
         "messenger/",
          include("messenger.urls")),
 
+    path("groups/",
+        include("groups.urls")),
 ]
 
 

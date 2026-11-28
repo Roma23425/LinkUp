@@ -21,7 +21,10 @@
 
             <a href="#" class="lu-nav">Друзі та підписки</a>
 
-            <a href="#" class="lu-nav">Групи</a>
+            <a href="{% url 'group_list' %}"
+                class="lu-nav {% if request.resolver_match.url_name == 'group_list' or request.resolver_match.url_name == 'group_detail' or request.resolver_match.url_name == 'group_create' %}active{% endif %}">
+                    Групи
+            </a>
 
             <a href="{% url 'chat_list' %}"
                class="lu-nav {% if request.resolver_match.url_name == 'chat_list' or request.resolver_match.url_name == 'chat_detail' or request.resolver_match.url_name == 'user_list' %}active{% endif %}">
