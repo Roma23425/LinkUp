@@ -41,6 +41,11 @@ urlpatterns = [
     path(
         "posts/",
         include("posts.urls")),
+        
+    path(
+        "messenger/",
+         include("messenger.urls")),
+
 ]
 
 
