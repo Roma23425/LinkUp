@@ -1,0 +1,84 @@
+
+{% extends "base_content.html" %}
+{% load static %}
+
+{% block title %}Повідомлення — LinkUp{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'messenger/css/messenger.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="messenger-page">
+
+    <div class="messenger-title">
+        <h2>Повідомлення</h2>
+
+        <a href="{% url 'user_list' %}" class="messenger-create-btn">
+            + Новий чат
+        </a>
+    </div>
+
+    <div class="messenger-chats">
+
+        {% for chat in chats %}
+
+            <a href="{% url 'chat_detail' chat.id %}" class="messenger-chat-item">
+
+                        <div class="messenger-avatar">
+            {% for participant in chat.participants.all %}
+                {% if participant != request.user %}
+                    {% if participant.avatar %}
+                        <img src="{{ participant.avatar.url }}"
+                            alt="{{ participant.username }}">
+                    {% else %}
+                        <span>{{ participant.username|first|upper }}</span>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+        </div>
+
+                <div class="messenger-chat-info">
+
+                    <h3>
+                        {% for participant in chat.participants.all %}
+                            {% if participant != request.user %}
+                                {{ participant.username }}
+                            {% endif %}
+                        {% endfor %}
+                    </h3>
+
+                    {% with last_message=chat.messages.last %}
+                        {% if last_message %}
+                            <p>
+                                {{ last_message.sender.username }}:
+                                {{ last_message.content|truncatechars:45 }}
+                            </p>
+                        {% else %}
+                            <p>Почніть спілкування</p>
+                        {% endif %}
+                    {% endwith %}
+
+                </div>
+
+                <div class="messenger-chat-date">
+                    {{ chat.updated_at|date:"d.m.Y" }}
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <div class="messenger-empty">
+                <h3>У тебе поки немає чатів</h3>
+                <p>Знайди користувача та почни спілкування!</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

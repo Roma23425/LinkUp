@@ -1,0 +1,298 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Профіль — {{ profile_user.username }}
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block layout %}
+
+<div class="profile-page">
+
+    <div class="profile-card">
+
+        <!-- Обкладинка -->
+        <div class="profile-cover"
+             {% if profile_user.cover %}
+             style="background-image: url('{{ profile_user.cover.url }}');"
+             {% endif %}>
+        </div>
+
+        <div class="profile-content">
+
+            <div class="profile-top">
+
+                <!-- Аватар -->
+                <div class="profile-avatar">
+
+                    {% if profile_user.avatar %}
+
+                        <img src="{{ profile_user.avatar.url }}" alt="Avatar">
+
+                    {% else %}
+
+                        <div class="avatar-placeholder">
+                            {{ profile_user.username|slice:":1"|upper }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Кнопки профілю -->
+                <div class="profile-actions">
+
+                    {% if user.is_authenticated %}
+
+                        {% if user.pk == profile_user.pk %}
+
+                            <a href="{% url 'edit_profile' %}"
+                               class="edit-profile-btn">
+                                ✎ Редагувати профіль
+                            </a>
+
+                        {% else %}
+
+                            <!-- Підписатися / Відписатися -->
+                            <form method="POST"
+                                  action="{% url 'toggle_follow' profile_user.username %}">
+
+                                {% csrf_token %}
+
+                                {% if is_following %}
+
+                                    <button type="submit"
+                                            class="unfollow-btn">
+                                        ✓ Ви підписані
+                                    </button>
+
+                                {% else %}
+
+                                    <button type="submit"
+                                            class="follow-btn">
+                                        + Підписатися
+                                    </button>
+
+                                {% endif %}
+
+                            </form>
+
+                            <!-- Повідомлення -->
+                            <a href="{% url 'create_chat' profile_user.id %}"
+                               class="profile-message-btn">
+                                ✉ Повідомлення
+                            </a>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}"
+                           class="follow-btn">
+                            Увійти, щоб підписатися
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <!-- Інформація -->
+            <div class="profile-info">
+
+                <h1>{{ profile_user.username }}</h1>
+
+                <p class="profile-fullname">
+                    {{ profile_user.first_name }}
+                    {{ profile_user.last_name }}
+                </p>
+
+                {% if profile_user.bio %}
+
+                    <p class="profile-bio">
+                        {{ profile_user.bio }}
+                    </p>
+
+                {% else %}
+
+                    <p class="profile-bio muted">
+                        Користувач ще не додав опис профілю.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Статистика -->
+            <div class="profile-stats">
+
+                <div class="profile-stat">
+                    <strong>{{ profile_user.following.count }}</strong>
+                    <span>Підписки</span>
+                </div>
+
+                <div class="profile-stat">
+                    <strong>{{ profile_user.followers.count }}</strong>
+                    <span>Підписники</span>
+                </div>
+
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <!-- Публікації -->
+            <div class="profile-posts" id="posts">
+
+                <div class="profile-posts-title">
+                    <h2>Публікації</h2>
+                    <span>{{ posts.count }}</span>
+                </div>
+
+                {% for post in posts %}
+
+                    <article class="profile-post">
+
+                        <!-- Автор -->
+                        <div class="profile-post-header">
+
+                            <div class="profile-post-avatar">
+
+                                {% if profile_user.avatar %}
+                                    <img src="{{ profile_user.avatar.url }}" alt="">
+                                {% else %}
+                                    {{ profile_user.username|first|upper }}
+                                {% endif %}
+
+                            </div>
+
+                            <div class="profile-post-author">
+
+                                <strong>{{ profile_user.username }}</strong>
+
+                                <span>
+                                    {{ post.created_at|date:"d.m.Y H:i" }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Текст -->
+                        {% if post.text %}
+
+                            <div class="profile-post-text">
+                                {{ post.text|linebreaksbr }}
+                            </div>
+
+                        {% endif %}
+
+                        <!-- Фото -->
+                        {% if post.image %}
+
+                            <div class="profile-post-media">
+                                <img src="{{ post.image.url }}"
+                                     alt="Фото публікації">
+                            </div>
+
+                        {% endif %}
+
+                        <!-- Відео -->
+                        {% if post.video %}
+
+                            <div class="profile-post-media">
+
+                                <video controls>
+                                    <source src="{{ post.video.url }}">
+                                    Твій браузер не підтримує відео.
+                                </video>
+
+                            </div>
+
+                        {% endif %}
+
+                        <!-- Посилання -->
+                        {% if post.link %}
+
+                            <a href="{{ post.link }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="profile-post-link">
+                                🔗 {{ post.link }}
+                            </a>
+
+                        {% endif %}
+
+                        <!-- Поширена публікація -->
+                        {% if post.shared_from %}
+
+                            <div class="profile-shared-post">
+
+                                <p>↗ Поширена публікація</p>
+
+                                <strong>
+                                    {{ post.shared_from.author.username }}
+                                </strong>
+
+                                <p>
+                                    {{ post.shared_from.text|truncatechars:200 }}
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                        <!-- Статистика -->
+                        <div class="profile-post-footer">
+
+                            <span>
+                                ♥ {{ post.likes.count }} вподобань
+                            </span>
+
+                            <span>
+                                💬 {{ post.comments.count }} коментарів
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="empty-profile">
+
+                        <div class="empty-icon">✦</div>
+
+                        <h3>Поки що немає публікацій</h3>
+
+                        <p>
+                            Тут з'являтимуться публікації користувача.
+                        </p>
+
+                        {% if user.is_authenticated and user.pk == profile_user.pk %}
+
+                            <a href="{% url 'home' %}"
+                               class="profile-create-post">
+                                Створити публікацію
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

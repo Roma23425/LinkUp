@@ -1,0 +1,64 @@
+
+{% extends "base_content.html" %}
+{% load static %}
+
+{% block title %}Новий чат — LinkUp{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'messenger/css/messenger.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="messenger-page">
+
+    <div class="messenger-title">
+
+        <h2>Новий чат</h2>
+
+        <a href="{% url 'chat_list' %}" class="messenger-back">
+            ← Назад
+        </a>
+
+    </div>
+
+    <div class="messenger-chats">
+
+        {% for person in users %}
+
+            <a href="{% url 'create_chat' person.id %}"
+               class="messenger-chat-item">
+
+                <div class="messenger-avatar">
+                    {% if person.avatar %}
+                        <img src="{{ person.avatar.url }}" alt="">
+                    {% else %}
+                        {{ person.username|first|upper }}
+                    {% endif %}
+                </div>
+
+                <div class="messenger-chat-info">
+
+                    <h3>{{ person.username }}</h3>
+
+                    <p>Почати переписку</p>
+
+                </div>
+
+                <span class="messenger-arrow">→</span>
+
+            </a>
+
+        {% empty %}
+
+            <div class="messenger-empty">
+                Інших користувачів поки немає.
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

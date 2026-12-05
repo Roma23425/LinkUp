@@ -1,0 +1,89 @@
+
+{% extends "base_content.html" %}
+{% load static %}
+
+{% block title %}Створити групу — LinkUp{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'groups/css/groups.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="group-create-page">
+
+    <div class="group-create-card">
+
+        <h1>Створити групу</h1>
+
+        <p>Створи власну спільноту в LinkUp.</p>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label>Назва групи</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Наприклад, IT Community"
+                maxlength="100"
+                required
+            >
+
+            <label>Опис групи</label>
+
+            <textarea
+                name="description"
+                placeholder="Розкажи про свою групу..."
+                rows="5"
+            ></textarea>
+
+            <label>Тип групи</label>
+
+            <select name="privacy">
+
+                <option value="public">
+                    Публічна — кожен може вступити
+                </option>
+
+                <option value="private">
+                    Приватна — потрібне підтвердження
+                </option>
+
+            </select>
+
+            <label>Аватар групи</label>
+
+            <input
+                type="file"
+                name="avatar"
+                accept="image/*"
+            >
+
+            <label>Обкладинка групи</label>
+
+            <input
+                type="file"
+                name="cover"
+                accept="image/*"
+            >
+
+            <button type="submit" class="groups-submit-btn">
+                Створити групу
+            </button>
+
+            <a href="{% url 'group_list' %}"
+               class="groups-cancel-btn">
+                Скасувати
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

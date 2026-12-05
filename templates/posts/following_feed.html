@@ -1,0 +1,126 @@
+
+{% extends "base_content.html" %}
+
+{% block title %}Друзі та підписки — LinkUp{% endblock %}
+
+{% block content %}
+
+<div class="following-page">
+
+    <div class="following-heading">
+        <h1>Друзі та підписки</h1>
+        <p>Публікації людей, на яких ти підписаний</p>
+    </div>
+
+    <section class="following-users">
+        <h2>Мої підписки ({{ following_users.count }})</h2>
+
+        <div class="following-users-list">
+            {% for person in following_users %}
+                <a href="{% url 'user_profile' person.username %}"
+                   class="following-user">
+
+                    {% if person.avatar %}
+                        <img src="{{ person.avatar.url }}" alt="">
+                    {% else %}
+                        <span class="following-avatar">
+                            {{ person.username|first|upper }}
+                        </span>
+                    {% endif %}
+
+                    <strong>{{ person.username }}</strong>
+                </a>
+            {% empty %}
+                <p>Ти поки ні на кого не підписаний.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="following-posts">
+        <h2>Публікації підписок</h2>
+
+        {% for post in posts %}
+
+            <article class="following-post">
+
+                <div class="following-post-header">
+
+                    <a href="{% url 'user_profile' post.author.username %}">
+                        {% if post.author.avatar %}
+                            <img src="{{ post.author.avatar.url }}" alt="">
+                        {% else %}
+                            <span class="following-avatar">
+                                {{ post.author.username|first|upper }}
+                            </span>
+                        {% endif %}
+                    </a>
+
+                    <div>
+                        <strong>{{ post.author.username }}</strong>
+                        <small>{{ post.created_at|date:"d.m.Y H:i" }}</small>
+                    </div>
+
+                </div>
+
+                {% if post.text %}
+                    <div class="following-post-text">
+                        {{ post.text|linebreaksbr }}
+                    </div>
+                {% endif %}
+
+                {% if post.image %}
+                    <img class="following-post-image"
+                         src="{{ post.image.url }}" alt="">
+                {% endif %}
+
+                {% if post.video %}
+                    <video class="following-post-video" controls>
+                        <source src="{{ post.video.url }}">
+                    </video>
+                {% endif %}
+
+                {% if post.link %}
+                    <a href="{{ post.link }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        🔗 {{ post.link }}
+                    </a>
+                {% endif %}
+
+                {% if post.shared_from %}
+                    <div class="following-shared">
+                        <strong>↗ Поширена публікація</strong>
+                        <p>{{ post.shared_from.author.username }}</p>
+                        {{ post.shared_from.text|truncatechars:200 }}
+                    </div>
+                {% endif %}
+
+                <div class="following-post-footer">
+                    <a href="{% url 'post_detail' post.pk %}">
+                        ♥ {{ post.likes.count }} лайків
+                    </a>
+
+                    <a href="{% url 'post_detail' post.pk %}">
+                        💬 {{ post.comments.count }} коментарів
+                    </a>
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="following-empty">
+                <h3>Тут поки тихо ✨</h3>
+                <p>
+                    Публікації людей, на яких ти підписаний,
+                    з'являтимуться тут.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

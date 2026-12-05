@@ -1,0 +1,93 @@
+
+{% extends "base_content.html" %}
+{% load static %}
+
+{% block title %}Переписка — LinkUp{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'messenger/css/messenger.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="messenger-page">
+
+    <div class="messenger-window">
+
+        <div class="messenger-header">
+
+            <a href="{% url 'chat_list' %}" class="messenger-back">
+                ←
+            </a>
+
+                <div class="messenger-avatar">
+        {% for participant in other_users %}
+            {% if participant.avatar %}
+                <img src="{{ participant.avatar.url }}"
+                    alt="{{ participant.username }}">
+            {% else %}
+                <span>{{ participant.username|first|upper }}</span>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+            <div>
+                {% for participant in other_users %}
+                    <h3>{{ participant.username }}</h3>
+                {% endfor %}
+
+                <p>Особисті повідомлення</p>
+            </div>
+
+        </div>
+
+        <div class="messenger-messages">
+
+            {% for message in chat_messages %}
+
+                <div class="messenger-message {% if message.sender == request.user %}own{% else %}other{% endif %}">
+
+                    <div class="messenger-message-content">
+                        {{ message.content|linebreaksbr }}
+                    </div>
+
+                    <span>
+                        {{ message.created_at|date:"H:i" }}
+                    </span>
+
+                </div>
+
+            {% empty %}
+
+                <div class="messenger-empty">
+                    <h3>Повідомлень ще немає</h3>
+                    <p>Напиши першим!</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <form method="POST" class="messenger-form">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="content"
+                placeholder="Написати повідомлення..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">
+                Надіслати
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

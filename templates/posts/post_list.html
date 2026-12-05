@@ -1,0 +1,64 @@
+{% extends "base_content.html" %}
+{% load static %}
+
+{% block title %}Стрічка — LinkUp{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/post_list.css' %}">
+
+
+
+
+
+{% for post in posts %}
+{% include "posts/post_card.html" %}
+{% empty %}
+    <section class="lu-empty">
+        <div class="lu-empty-icon">💬</div>
+        <h2>Тут поки порожньо</h2>
+        <p>
+            Опублікуй перший пост або додай друзів,
+            щоб побачити їхні публікації.
+        </p>
+    </section>
+{% endfor %}
+
+<script>
+document.addEventListener("click", async function(e) {
+
+    const button = e.target.closest(".like-btn");
+
+    if (!button) return;
+
+    e.preventDefault();
+
+    try {
+        const response = await fetch(button.dataset.url, {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": "{{ csrf_token }}",
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Помилка сервера");
+        }
+
+        const data = await response.json();
+
+        button.innerHTML = data.liked
+            ? "❤️ Подобається"
+            : "♡ Подобається";
+
+        const post = button.closest(".lu-post");
+
+        post.querySelector(".likes-count").textContent =
+            data.likes_count;
+
+    } catch (error) {
+        console.error(error);
+    }
+});
+</script>
+{% endblock %}
