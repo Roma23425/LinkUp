@@ -44,10 +44,19 @@ urlpatterns = [
         
     path(
         "messenger/",
-         include("messenger.urls")),
+        include("messenger.urls")),
 
-    path("groups/",
+    path(
+        "groups/",
         include("groups.urls")),
+
+    path(
+        "notifications/",
+        include("notifications.urls")),
+
+    path(
+        "reviews/",
+        include("reviews.urls")),
 ]
 
 

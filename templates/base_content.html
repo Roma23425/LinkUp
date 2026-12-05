@@ -19,7 +19,10 @@
                 Стрічка
             </a>
 
-            <a href="#" class="lu-nav">Друзі та підписки</a>
+            <a href="{% url 'following_feed' %}"
+                class="lu-nav {% if request.resolver_match.url_name == 'following_feed' %}active{% endif %}">
+                    Друзі та підписки
+            </a>
 
             <a href="{% url 'group_list' %}"
                 class="lu-nav {% if request.resolver_match.url_name == 'group_list' or request.resolver_match.url_name == 'group_detail' or request.resolver_match.url_name == 'group_create' %}active{% endif %}">
@@ -31,9 +34,20 @@
                 Повідомлення
             </a>
 
-            <a href="#" class="lu-nav">Сповіщення</a>
+            <a href="{% url 'notification_list' %}"
+            class="lu-nav {% if request.resolver_match.url_name == 'notification_list' %}active{% endif %}">
+                Сповіщення
+                {% if unread_notifications_count %}
+                    <span class="notification-menu-count">
+                        {{ unread_notifications_count }}
+                    </span>
+                {% endif %}
+            </a>
 
-            <a href="#" class="lu-nav">Відгуки</a>
+            <a href="{% url 'review_list' %}"
+            class="lu-nav {% if request.resolver_match.url_name == 'review_list' or request.resolver_match.url_name == 'review_create' or request.resolver_match.url_name == 'review_edit' %}active{% endif %}">
+                 Відгуки
+            </a>
 
             {% if user.is_staff %}
                 <a href="/admin/" class="lu-nav">⚙ Адмін-панель</a>

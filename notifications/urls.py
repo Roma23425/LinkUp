@@ -1,22 +1,9 @@
-from django.urls import path
 
+from django.urls import path
 from . import views
 
 urlpatterns = [
     path("", views.notification_list, name="notification_list"),
-    path(
-        "read-all/",
-        views.notification_read_all,
-        name="notification_read_all",
-    ),
-    path(
-        "<int:pk>/read/",
-        views.notification_read,
-        name="notification_read",
-    ),
-    path(
-        "<int:pk>/delete/",
-        views.notification_delete,
-        name="notification_delete",
-    ),
+    path("read-all/", views.mark_all_read, name="mark_all_read"),
+    path("<int:pk>/", views.notification_open, name="notification_open"),
 ]

@@ -4,6 +4,7 @@ from django.http import HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
+from django.contrib.auth import get_user_model
 
 from .forms import CommentForm, PostForm
 from .models import Like, Post
@@ -108,4 +109,25 @@ def post_list(request):
         "posts": posts,
         "post_form": PostForm() if request.user.is_authenticated else None,
         "liked_ids": liked_ids,
+    })
+
+
+@login_required
+def following_feed(request):
+    # Користувачі, на яких підписаний поточний користувач
+    following_users = request.user.following.all()
+
+    # Публікації цих користувачів
+    posts = (
+        Post.objects
+        .filter(author__in=following_users)
+        .select_related("author", "shared_from", "shared_from__author")
+        .prefetch_related("likes", "comments")
+        .order_by("-created_at")
+    )
+
+    return render(request, "posts/following_feed.html", {
+        "posts": posts,
+        "following_users": following_users,
+        "liked_ids": liked_ids_for(request.user),
     })

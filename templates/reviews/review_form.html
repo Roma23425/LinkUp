@@ -1,0 +1,52 @@
+
+{% extends "base_content.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} — LinkUp{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/reviews.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="review-form-page">
+
+    <div class="review-form-card">
+
+        <a href="{% url 'review_list' %}" class="review-back">
+            ← Назад до відгуків
+        </a>
+
+        <h1>{{ page_title }}</h1>
+        <p>Поділися своєю думкою про LinkUp.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="review-form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="review-errors">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="review-submit">
+                Зберегти відгук
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

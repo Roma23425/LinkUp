@@ -1,0 +1,81 @@
+
+{% extends "base_content.html" %}
+
+{% block title %}Сповіщення — LinkUp{% endblock %}
+
+{% block content %}
+
+<div class="notifications-page">
+
+    <div class="notifications-heading">
+        <div>
+            <h1>Сповіщення 🔔</h1>
+            <p>Усе, що відбувається у твоєму LinkUp</p>
+        </div>
+
+        <form method="POST" action="{% url 'mark_all_read' %}">
+            {% csrf_token %}
+            <button class="notifications-read-all">
+                Позначити всі як прочитані
+            </button>
+        </form>
+    </div>
+
+    {% for notification in notifications %}
+
+        <a href="{% url 'notification_open' notification.pk %}"
+           class="notification-item {% if not notification.is_read %}unread{% endif %}">
+
+            <div class="notification-avatar">
+                {% if notification.sender.avatar %}
+                    <img src="{{ notification.sender.avatar.url }}" alt="">
+                {% else %}
+                    {{ notification.sender.username|first|upper }}
+                {% endif %}
+            </div>
+
+            <div class="notification-content">
+
+                <strong>{{ notification.sender.username }}</strong>
+
+                <p>
+                    {% if notification.notification_type == "follow" %}
+                        підписався на тебе.
+
+                    {% elif notification.notification_type == "like" %}
+                        вподобав твою публікацію.
+
+                    {% elif notification.notification_type == "comment" %}
+                        прокоментував твою публікацію.
+
+                    {% elif notification.notification_type == "share" %}
+                        поширив твою публікацію.
+
+                    {% elif notification.notification_type == "friend" %}
+                        надіслав тобі запит у друзі.
+                    {% endif %}
+                </p>
+
+                <small>{{ notification.created_at|date:"d.m.Y H:i" }}</small>
+
+            </div>
+
+            {% if not notification.is_read %}
+                <span class="notification-dot"></span>
+            {% endif %}
+
+        </a>
+
+    {% empty %}
+
+        <div class="notifications-empty">
+            <div>🔔</div>
+            <h2>Поки немає сповіщень</h2>
+            <p>Коли хтось взаємодіятиме з тобою, тут з'являться повідомлення.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

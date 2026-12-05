@@ -3320,3 +3320,532 @@ css .post-card {
 .group-kick-btn:hover {
     background: #ffd0d0;
 }
+
+
+.following-page {
+    width: 100%;
+}
+
+.following-heading {
+    margin-bottom: 25px;
+}
+
+.following-heading h1 {
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.following-heading p {
+    color: #888;
+}
+
+.following-users,
+.following-post,
+.following-empty {
+    background: white;
+    border: 1px solid #e9e9ef;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.following-users h2,
+.following-posts h2 {
+    font-size: 19px;
+    margin-bottom: 17px;
+}
+
+.following-users-list {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.following-user {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    color: #222;
+    text-decoration: none;
+}
+
+.following-user img,
+.following-post-header img,
+.following-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.following-avatar {
+    background: #eee9ff;
+    color: #7655d9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+}
+
+.following-post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.following-post-header div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.following-post-header small {
+    color: #888;
+}
+
+.following-post-text {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.following-post-image,
+.following-post-video {
+    width: 100%;
+    max-height: 550px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.following-post-footer {
+    display: flex;
+    gap: 22px;
+    border-top: 1px solid #eee;
+    padding-top: 14px;
+}
+
+.following-post-footer a {
+    color: #7655d9;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.following-empty {
+    text-align: center;
+    padding: 45px 20px;
+    color: #777;
+}
+
+.following-shared {
+    padding: 15px;
+    background: #f7f5ff;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+
+.notifications-page {
+    width: 100%;
+}
+
+.notifications-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.notifications-heading h1 {
+    font-size: 27px;
+}
+
+.notifications-heading p {
+    color: #888;
+    margin-top: 5px;
+}
+
+.notifications-read-all {
+    border: 0;
+    background: #7655d9;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.notification-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    margin-bottom: 10px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    text-decoration: none;
+    color: #222;
+}
+
+.notification-item.unread {
+    background: #f5f2ff;
+    border-color: #ddd3ff;
+}
+
+.notification-avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    background: #eee8ff;
+    color: #7655d9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    overflow: hidden;
+}
+
+.notification-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-content p {
+    margin: 5px 0;
+}
+
+.notification-content small {
+    color: #888;
+}
+
+.notification-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #7655d9;
+}
+
+.notifications-empty {
+    background: white;
+    padding: 50px 20px;
+    border-radius: 18px;
+    text-align: center;
+    color: #888;
+}
+
+.notifications-empty div {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.notifications-empty h2 {
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.notification-bell {
+    position: relative;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -6px;
+    right: -7px;
+    background: #e5485d;
+    color: white;
+    font-size: 10px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+.notification-menu-count {
+    margin-left: auto;
+    background: #7655d9;
+    color: white;
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.notification-bell {
+    position: relative;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -6px;
+    right: -7px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: #e5485d;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+
+.reviews-page {
+    width: 100%;
+}
+
+.reviews-hero {
+    background: linear-gradient(135deg, #7655d9, #a18ae9);
+    color: white;
+    padding: 35px;
+    border-radius: 22px;
+    margin-bottom: 28px;
+}
+
+.reviews-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    opacity: .8;
+}
+
+.reviews-hero h1 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.reviews-hero p {
+    line-height: 1.7;
+    opacity: .9;
+}
+
+.reviews-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.reviews-info strong {
+    font-size: 30px;
+}
+
+.review-main-button {
+    display: inline-block;
+    background: white;
+    color: #7655d9;
+    padding: 12px 20px;
+    border-radius: 11px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.reviews-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 10px;
+}
+
+.reviews-section-title h2 {
+    font-size: 21px;
+}
+
+.reviews-section-title span {
+    color: #888;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.review-card {
+    background: white;
+    border: 1px solid #ececf1;
+    border-radius: 17px;
+    padding: 20px;
+}
+
+.review-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.review-author-avatar {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 50%;
+    background: #eee8ff;
+    color: #7655d9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    overflow: hidden;
+}
+
+.review-author-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.review-author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.review-author-info small {
+    color: #888;
+}
+
+.review-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.review-card-text {
+    color: #666;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.review-actions {
+    display: flex;
+    gap: 18px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: 18px;
+}
+
+.review-actions a,
+.review-actions button {
+    background: none;
+    border: 0;
+    color: #7655d9;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.review-actions button {
+    color: #dc5363;
+}
+
+.reviews-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    background: white;
+    border-radius: 18px;
+    color: #888;
+}
+
+.review-form-page {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.review-form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #eee;
+}
+
+.review-back {
+    color: #7655d9;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.review-form-card h1 {
+    margin: 22px 0 8px;
+}
+
+.review-form-card > p {
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.review-form-group {
+    margin-bottom: 20px;
+}
+
+.review-form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.review-input,
+.review-textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.review-textarea {
+    resize: vertical;
+}
+
+.review-input:focus,
+.review-textarea:focus {
+    outline: none;
+    border-color: #7655d9;
+}
+
+.review-submit {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 11px;
+    background: #7655d9;
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.review-errors {
+    color: #dc5363;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+@media (max-width: 650px) {
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reviews-hero {
+        padding: 23px;
+    }
+
+    .reviews-hero h1 {
+        font-size: 24px;
+    }
+}

@@ -37,7 +37,20 @@
 
       <a class="icon-btn" href="{% url 'chat_list' %}" aria-label="Повідомлення">✉</a>
 
-      <a class="icon-btn" href="#" aria-label="Сповіщення">🔔</a>
+      <a class="icon-btn notification-bell"
+            href="{% url 'notification_list' %}"
+            aria-label="Сповіщення"
+            title="Сповіщення">
+
+              🔔
+
+              {% if unread_notifications_count %}
+                  <span class="notification-badge">
+                      {{ unread_notifications_count }}
+                  </span>
+              {% endif %}
+
+      </a>
 
       <a class="me" href="{% url 'profile' %}">
         {% if user.avatar %}

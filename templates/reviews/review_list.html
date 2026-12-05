@@ -1,0 +1,119 @@
+
+{% extends "base_content.html" %}
+{% load static %}
+
+{% block title %}Відгуки — LinkUp{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/reviews.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="reviews-page">
+
+    <section class="reviews-hero">
+        <span class="reviews-label">LINKUP COMMUNITY</span>
+
+        <h1>Відгуки про LinkUp</h1>
+
+        <p>
+            Твоя думка важлива для нас.
+            Розкажи про свій досвід користування LinkUp!
+        </p>
+
+        <div class="reviews-info">
+            <strong>{{ reviews_count }}</strong>
+            <span>відгуків від спільноти</span>
+        </div>
+
+        {% if user.is_authenticated %}
+            {% if user_review %}
+                <a href="{% url 'review_edit' user_review.pk %}"
+                   class="review-main-button">
+                    Редагувати мій відгук
+                </a>
+            {% else %}
+                <a href="{% url 'review_create' %}"
+                   class="review-main-button">
+                    + Залишити відгук
+                </a>
+            {% endif %}
+        {% else %}
+            <a href="{% url 'login' %}" class="review-main-button">
+                Увійти, щоб залишити відгук
+            </a>
+        {% endif %}
+    </section>
+
+    <div class="reviews-section-title">
+        <h2>Відгуки користувачів</h2>
+        <span>{{ reviews_count }} відгуків</span>
+    </div>
+
+    <div class="reviews-grid">
+
+        {% for review in reviews %}
+
+            <article class="review-card">
+
+                <div class="review-card-header">
+
+                    <div class="review-author-avatar">
+                        {% if review.author.avatar %}
+                            <img src="{{ review.author.avatar.url }}" alt="">
+                        {% else %}
+                            {{ review.author.username|first|upper }}
+                        {% endif %}
+                    </div>
+
+                    <div class="review-author-info">
+                        <strong>{{ review.author.username }}</strong>
+                        <small>{{ review.created_at|date:"d.m.Y H:i" }}</small>
+                    </div>
+
+                </div>
+
+                <h3>{{ review.title }}</h3>
+
+                <p class="review-card-text">
+                    {{ review.text|linebreaksbr }}
+                </p>
+
+                {% if user.is_authenticated %}
+                    {% if user.pk == review.author.pk or user.is_staff %}
+
+                        <div class="review-actions">
+
+                            <a href="{% url 'review_edit' review.pk %}">
+                                ✎ Редагувати
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'review_delete' review.pk %}"
+                                  onsubmit="return confirm('Видалити відгук?');">
+                                {% csrf_token %}
+                                <button type="submit">Видалити</button>
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <div class="reviews-empty">
+                <h3>Поки немає відгуків</h3>
+                <p>Будь першим, хто залишить відгук про LinkUp!</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
